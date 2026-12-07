@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Gallema, Athan Zyd Elixir C. — CT Log</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --shell:#17141c;
+    --shell-2:#1e1924;
+    --shell-line:#302a38;
+    --paper:#ece5da;
+    --paper-2:#cfc9bf;
+    --paper-line:#c7bbab;
+    --ink:#221d24;
+    --ink-soft:#584f5c;
+    --ink-mute:#605763;
+    --off-white:#f1ece8;
+    --muted:#a396a6;
+    --pen:#8577c9;
+    --pen-deep:#3a3169;
+    --grade:#a05c19;
+    --focus-ring:var(--off-white);
+    --ease:cubic-bezier(.2,.7,.3,1);
+    --font-sans:'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --max:920px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; overflow-x:hidden; }
+  /* clip, not hidden: hidden on BOTH html and body turns body into a scroll container,
+     which silently stops position:sticky from ever sticking to the viewport. */
+  body{
+    overflow-x:clip;
+    margin:0;
+    background-color:var(--shell);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 18% -8%, rgba(133,119,201,.10), transparent 60%),
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22140%22%20height%3D%22140%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.85%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200%201%20%200%200%200%200.05%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat:no-repeat, repeat;
+    color:var(--off-white);
+    font-family:var(--font-sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  ::selection{ background:var(--pen); color:var(--off-white); }
+
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline:2px solid var(--focus-ring);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 clamp(20px, 5vw, 32px);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(20,23,28,.82);
+    backdrop-filter:blur(10px) saturate(140%);
+    border-bottom:1px solid var(--shell-line);
+    box-shadow:0 12px 24px -20px rgba(0,0,0,0);
+    transition:box-shadow .3s ease;
+  }
+  .topbar.is-scrolled{ box-shadow:0 12px 24px -14px rgba(0,0,0,.5); }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap;
+    padding-top:16px; padding-bottom:16px;
+    gap:10px 16px;
+  }
+  .brand{ display:flex; flex-direction:column; line-height:1.15; }
+  .brand strong{ font-size:1rem; font-weight:600; letter-spacing:-.01em; }
+  .brand span{ font-family:var(--font-mono); font-size:.72rem; color:var(--muted); margin-top:2px; }
+  .term-badge{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--off-white);
+    border:1px solid var(--shell-line);
+    padding:6px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:clamp(48px,9vw,96px) 0 clamp(40px,7vw,72px);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.35fr .65fr;
+    gap:clamp(24px,5vw,56px);
+    align-items:center;
+  }
+  .hero-text{ max-width:46ch; }
+  .hero h1{
+    font-size:clamp(2.15rem, 4.4vw + .6rem, 3.4rem);
+    font-weight:600;
+    letter-spacing:-.015em;
+    line-height:1.08;
+    margin:0 0 20px;
+  }
+  .hero p.lede{
+    font-size:1.05rem;
+    color:#cfc9b8;
+    max-width:44ch;
+    margin:0 0 26px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin:0 0 34px;
+  }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--off-white);
+    border:1px solid var(--shell-line);
+    background:var(--shell-2);
+    padding:7px 12px;
+    border-radius:999px;
+  }
+  .scroll-cue{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--font-mono);
+    font-size:.85rem;
+    color:var(--off-white);
+    text-decoration:none;
+    border-bottom:1px solid var(--pen);
+    padding-bottom:3px;
+  }
+  .scroll-cue svg{ width:14px; height:14px; transition:transform .25s var(--ease); }
+  .scroll-cue:hover svg, .scroll-cue:focus-visible svg{ transform:translateY(3px); }
+
+  .hero-graphic{
+    justify-self:center;
+    width:100%;
+    max-width:210px;
+    opacity:.9;
+  }
+  .hero-graphic svg{ width:100%; height:auto; }
+  .bubble{ fill:none; stroke:var(--pen); stroke-width:2; opacity:.6; }
+  .bubble.filled{ fill:var(--grade); stroke:var(--grade); opacity:.92; }
+  text.qlabel{ font-family:var(--font-mono); font-size:12px; fill:var(--muted); }
+  text.rnum{ font-family:var(--font-mono); font-size:10px; fill:var(--muted); }
+
+  /* The resting state is "visible"; the keyframes only describe where to start from.
+     If animation never runs (print, screenshot tools, reduced motion) nothing stays hidden. */
+  [data-anim]{ animation:rise .7s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } }
+
+  @media (prefers-reduced-motion: reduce){
+    [data-anim]{ animation:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- log ---------- */
+  .log{ padding:8px 0 clamp(60px,10vw,110px); }
+  .log-head{
+    margin:0 0 28px;
+    padding:0 clamp(20px,5vw,32px);
+    max-width:var(--max);
+    margin-left:auto; margin-right:auto;
+  }
+  .log-head-top{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:12px; flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .log-head h2{ font-size:1.05rem; font-weight:600; margin:0; }
+  .log-head-top span{ font-family:var(--font-mono); font-size:.78rem; color:var(--muted); }
+
+  .entry-index{
+    display:flex; gap:8px;
+    overflow-x:auto;
+    padding-bottom:4px;
+    margin:0 -2px;
+  }
+  .entry-index a{
+    flex:0 0 auto;
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--muted);
+    border:1px solid var(--shell-line);
+    border-radius:999px;
+    padding:6px 13px;
+    text-decoration:none;
+    transition:color .15s ease, border-color .15s ease, background-color .15s ease;
+  }
+  .entry-index a:hover{ color:var(--off-white); border-color:var(--pen); }
+  .entry-index a.is-active{
+    color:var(--off-white);
+    background:var(--pen-deep);
+    border-color:var(--pen-deep);
+  }
+
+  .entry{
+    position:relative;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(to bottom, rgba(255,255,255,.4), rgba(255,255,255,0) 14px),
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200.045%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat:no-repeat, repeat;
+    color:var(--ink);
+    margin:0 0 46px;
+    padding:clamp(28px,5vw,52px) clamp(22px,5vw,48px) clamp(32px,5vw,48px);
+    box-shadow:0 22px 48px -20px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.05);
+    scroll-margin-top:96px;
+  }
+  .entry-tab{
+    position:absolute;
+    top:-18px; left:clamp(22px,5vw,48px);
+    background:var(--pen-deep);
+    color:var(--off-white);
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    padding:7px 18px 6px 14px;
+    letter-spacing:.02em;
+    clip-path:polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  }
+  .entry-top{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .entry-title h3{
+    font-size:clamp(1.4rem,2.6vw,1.75rem);
+    font-weight:600;
+    margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  .entry-title p{
+    margin:0; color:var(--ink-soft); font-size:.98rem;
+  }
+  .entry-stamp{
+    font-family:var(--font-mono);
+    font-size:.76rem;
+    color:var(--ink-mute);
+    white-space:nowrap;
+    padding-top:4px;
+  }
+
+  .entry-chips{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; }
+  .entry-chips .chip{
+    color:var(--ink);
+    background:transparent;
+    border:1px solid var(--paper-line);
+  }
+
+  .entry-grid{
+    display:grid;
+    grid-template-columns:.92fr 1.08fr;
+    gap:clamp(24px,5vw,44px);
+    align-items:start;
+  }
+  .entry-grid.entry-grid--single{ grid-template-columns:1fr; }
+
+  .score-block{ margin-bottom:22px; }
+  .score-visual{
+    position:relative;
+    display:inline-block;
+    padding:.45em .65em .4em .7em;
+    margin:0 0 .6em -0.65em;
+  }
+  .score-mark{
+    position:absolute; inset:0;
+    border:3px solid var(--grade);
+    border-radius:52% 48% 55% 45% / 45% 58% 42% 55%;
+    transform:rotate(-4deg);
+    pointer-events:none;
+  }
+  .score-mark--alt{
+    border-radius:48% 52% 46% 54% / 55% 44% 58% 42%;
+    transform:rotate(3deg);
+  }
+  .score-row{ display:flex; align-items:baseline; gap:10px; position:relative; z-index:1; }
+  .score-num{
+    font-family:var(--font-mono);
+    font-size:clamp(2.6rem,5vw,3.4rem);
+    font-weight:600;
+    line-height:1;
+  }
+  .score-den{
+    font-family:var(--font-mono);
+    font-size:1.1rem;
+    color:var(--ink-soft);
+  }
+  .score-pct{
+    font-family:var(--font-mono);
+    font-size:.85rem;
+    color:var(--ink-soft);
+    margin:0 0 8px;
+  }
+  .score-foot{
+    font-family:var(--font-mono);
+    font-size:.76rem;
+    color:var(--ink-mute);
+    margin:0;
+  }
+
+  .entry-note{
+    font-size:1rem;
+    line-height:1.65;
+    max-width:52ch;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .scan-frame{
+    background:var(--paper-2);
+    padding:10px;
+    border:1px solid var(--paper-line);
+  }
+  .scan-btn{
+    position:relative;
+    display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in;
+    overflow:hidden;
+  }
+  .scan-btn img{ width:100%; height:auto; display:block; transition:transform .4s var(--ease); }
+  .scan-btn:hover img, .scan-btn:focus-visible img{ transform:scale(1.035); }
+  .scan-hint{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:rgba(20,23,28,.5);
+    color:var(--off-white);
+    font-family:var(--font-mono);
+    font-size:.82rem;
+    opacity:0;
+    transition:opacity .25s ease;
+  }
+  .scan-btn:hover .scan-hint, .scan-btn:focus-visible .scan-hint{ opacity:1; }
+  .scan-hint svg{ width:16px; height:16px; }
+  @media (prefers-reduced-motion: reduce){
+    .scan-btn img{ transition:none; }
+    .scan-btn:hover img, .scan-btn:focus-visible img{ transform:none; }
+  }
+  .scan-caption{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px;
+    margin-top:10px;
+    font-family:var(--font-mono);
+    font-size:.74rem;
+    color:var(--ink-mute);
+  }
+
+  .entry:not(.entry--empty){ --focus-ring:var(--pen-deep); }
+
+  @media (max-width:860px){
+    .entry-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- empty entry ---------- */
+  .entry--empty{
+    background:transparent;
+    border:1.5px dashed var(--shell-line);
+    color:var(--muted);
+    box-shadow:none;
+    padding:clamp(26px,5vw,40px) clamp(22px,5vw,40px);
+  }
+  .entry--empty .entry-tab{
+    background:transparent;
+    border:1.5px dashed var(--shell-line);
+    color:var(--muted);
+    clip-path:none;
+    padding:7px 14px 6px;
+  }
+  .entry--empty h3{ color:var(--off-white); font-size:1.2rem; font-weight:600; margin:0 0 8px; }
+  .entry--empty p{ margin:0; max-width:48ch; font-size:.95rem; }
+  .empty-bubbles{ width:76px; height:auto; display:block; margin:2px 0 16px; }
+  .empty-bubbles circle{ fill:none; stroke:var(--shell-line); stroke-width:2; }
+
+  @media (max-width:640px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    /* decorative only — on a phone it pushed the headline off the first screen */
+    .hero-graphic{ display:none; }
+  }
+
+  /* ---------- footer ---------- */
+  .sitefoot{
+    border-top:1px solid var(--shell-line);
+    padding:26px 0 40px;
+  }
+  .sitefoot .wrap{
+    display:flex; flex-wrap:wrap; gap:8px 18px;
+    align-items:baseline; justify-content:space-between;
+  }
+  .sitefoot p{ margin:0; font-size:.85rem; color:var(--muted); }
+  .sitefoot .stamp{ font-family:var(--font-mono); font-size:.76rem; color:var(--muted); }
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:50;
+    background:rgba(10,11,13,.92);
+    display:flex; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .lightbox[hidden]{ display:none; }
+  .lightbox-inner{
+    display:flex; flex-direction:column; align-items:flex-end;
+    gap:12px;
+    max-width:min(920px, 100%);
+    max-height:100%;
+  }
+  .lightbox-inner img{
+    max-width:100%;
+    max-height:calc(100vh - 92px);
+    box-shadow:0 30px 60px rgba(0,0,0,.5);
+  }
+  .lightbox-close{
+    font-family:var(--font-mono);
+    font-size:.85rem;
+    color:var(--off-white);
+    background:transparent;
+    border:1px solid var(--shell-line);
+    padding:8px 14px;
+    cursor:pointer;
+    flex:0 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <strong>CT Log</strong>
+      <span>Creative Technology · portfolio</span>
+    </div>
+    <span class="term-badge">Term 2</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1 data-anim style="animation-delay:.02s">Whatever is made by my own hands or assisted with a little AI, is my responsibility and my own undoing.</h1>
+        <p class="lede" data-anim style="animation-delay:.12s">Gallema, Athan Zyd Elixir C.’s Creative Technology log for Term 2 — one entry per exam, activity, or project.</p>
+        <div class="hero-meta" data-anim style="animation-delay:.22s">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">Term 2</span>
+          <span class="chip">14 entries logged</span>
+        </div>
+        <a class="scroll-cue" href="#entry-01" data-anim style="animation-delay:.3s">
+          Read entry 01
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <svg viewBox="0 0 172 450" xmlns="http://www.w3.org/2000/svg">
+          <text x="30" y="14" class="qlabel">A</text>
+          <text x="64" y="14" class="qlabel">B</text>
+          <text x="98" y="14" class="qlabel">C</text>
+          <text x="132" y="14" class="qlabel">D</text>
+          <text x="10" y="34" class="rnum">1</text>
+          <text x="10" y="64" class="rnum">2</text>
+          <text x="10" y="94" class="rnum">3</text>
+          <text x="10" y="124" class="rnum">4</text>
+          <text x="10" y="154" class="rnum">5</text>
+          <text x="10" y="184" class="rnum">6</text>
+          <text x="10" y="214" class="rnum">7</text>
+          <text x="10" y="244" class="rnum">8</text>
+          <text x="10" y="274" class="rnum">9</text>
+          <text x="10" y="304" class="rnum">10</text>
+          <text x="10" y="334" class="rnum">11</text>
+          <text x="10" y="364" class="rnum">12</text>
+          <text x="10" y="394" class="rnum">13</text>
+          <text x="10" y="424" class="rnum">14</text>
+          <circle cx="30" cy="30" r="8" class="bubble"/>
+          <circle cx="64" cy="30" r="8" class="bubble"/>
+          <circle cx="98" cy="30" r="8" class="bubble filled"/>
+          <circle cx="132" cy="30" r="8" class="bubble"/>
+          <circle cx="30" cy="60" r="8" class="bubble"/>
+          <circle cx="64" cy="60" r="8" class="bubble filled"/>
+          <circle cx="98" cy="60" r="8" class="bubble"/>
+          <circle cx="132" cy="60" r="8" class="bubble"/>
+          <circle cx="30" cy="90" r="8" class="bubble"/>
+          <circle cx="64" cy="90" r="8" class="bubble"/>
+          <circle cx="98" cy="90" r="8" class="bubble"/>
+          <circle cx="132" cy="90" r="8" class="bubble filled"/>
+          <circle cx="30" cy="120" r="8" class="bubble filled"/>
+          <circle cx="64" cy="120" r="8" class="bubble"/>
+          <circle cx="98" cy="120" r="8" class="bubble"/>
+          <circle cx="132" cy="120" r="8" class="bubble"/>
+          <circle cx="30" cy="150" r="8" class="bubble filled"/>
+          <circle cx="64" cy="150" r="8" class="bubble"/>
+          <circle cx="98" cy="150" r="8" class="bubble"/>
+          <circle cx="132" cy="150" r="8" class="bubble"/>
+          <circle cx="30" cy="180" r="8" class="bubble filled"/>
+          <circle cx="64" cy="180" r="8" class="bubble"/>
+          <circle cx="98" cy="180" r="8" class="bubble"/>
+          <circle cx="132" cy="180" r="8" class="bubble"/>
+          <circle cx="30" cy="210" r="8" class="bubble"/>
+          <circle cx="64" cy="210" r="8" class="bubble"/>
+          <circle cx="98" cy="210" r="8" class="bubble filled"/>
+          <circle cx="132" cy="210" r="8" class="bubble"/>
+          <circle cx="30" cy="240" r="8" class="bubble filled"/>
+          <circle cx="64" cy="240" r="8" class="bubble"/>
+          <circle cx="98" cy="240" r="8" class="bubble"/>
+          <circle cx="132" cy="240" r="8" class="bubble"/>
+          <circle cx="30" cy="270" r="8" class="bubble"/>
+          <circle cx="64" cy="270" r="8" class="bubble filled"/>
+          <circle cx="98" cy="270" r="8" class="bubble"/>
+          <circle cx="132" cy="270" r="8" class="bubble"/>
+          <circle cx="30" cy="300" r="8" class="bubble filled"/>
+          <circle cx="64" cy="300" r="8" class="bubble"/>
+          <circle cx="98" cy="300" r="8" class="bubble"/>
+          <circle cx="132" cy="300" r="8" class="bubble"/>
+          <circle cx="30" cy="330" r="8" class="bubble filled"/>
+          <circle cx="64" cy="330" r="8" class="bubble"/>
+          <circle cx="98" cy="330" r="8" class="bubble"/>
+          <circle cx="132" cy="330" r="8" class="bubble"/>
+          <circle cx="30" cy="360" r="8" class="bubble"/>
+          <circle cx="64" cy="360" r="8" class="bubble"/>
+          <circle cx="98" cy="360" r="8" class="bubble"/>
+          <circle cx="132" cy="360" r="8" class="bubble filled"/>
+          <circle cx="30" cy="390" r="8" class="bubble"/>
+          <circle cx="64" cy="390" r="8" class="bubble"/>
+          <circle cx="98" cy="390" r="8" class="bubble"/>
+          <circle cx="132" cy="390" r="8" class="bubble filled"/>
+          <circle cx="30" cy="420" r="8" class="bubble filled"/>
+          <circle cx="64" cy="420" r="8" class="bubble"/>
+          <circle cx="98" cy="420" r="8" class="bubble"/>
+          <circle cx="132" cy="420" r="8" class="bubble"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="log" id="log">
+    <div class="log-head">
+      <div class="log-head-top">
+        <h2>The log</h2>
+        <span>updated Dec 7, 2026</span>
+      </div>
+      <nav class="entry-index" aria-label="Jump to a logged entry">
+        <a href="#entry-01">01</a>
+        <a href="#entry-02">02</a>
+        <a href="#entry-03">03</a>
+        <a href="#entry-04">04</a>
+        <a href="#entry-05">05</a>
+        <a href="#entry-06">06</a>
+        <a href="#entry-07">07</a>
+        <a href="#entry-08">08</a>
+        <a href="#entry-09">09</a>
+        <a href="#entry-10">10</a>
+        <a href="#entry-11">11</a>
+        <a href="#entry-12">12</a>
+        <a href="#entry-13">13</a>
+        <a href="#entry-14">14</a>
+        <a href="#entry-15">15</a>
+      </nav>
+    </div>
+
+    <div class="wrap">
+      <article class="entry" id="entry-01">
+  <span class="entry-tab">01</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Debugging C++ Code</h3>
+      <p>Activity on debugging code</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">15 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">15</span>
+      <span class="score-den">/ 15</span>
+    </div>
+  </div>
+  <p class="score-pct">100%</p>
+  <p class="score-foot">Diagnostic score — taken cold, no review beforehand.</p>
+</div>
+<p class="entry-note">Activity allowed me to spot errors in a code before it runs, letting me make smoother decisions.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-02">
+  <span class="entry-tab">02</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Hero Character Profile</h3>
+      <p>An activity on making a hero character&#39;s profile</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">20 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">14</span>
+      <span class="score-den">/ 20</span>
+    </div>
+  </div>
+  <p class="score-pct">70%</p>
+</div>
+<p class="entry-note">An activity on making my own hero&#39;s profile when it came to coding.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-03">
+  <span class="entry-tab">03</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Arithmetic &amp; Comparison Operators</h3>
+      <p>An activity on these two new operators.</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">17 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">16</span>
+      <span class="score-den">/ 17</span>
+    </div>
+  </div>
+  <p class="score-pct">94%</p>
+</div>
+<p class="entry-note">An activity on assigning and arithmetic operators and how they work in a c++ code.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-04">
+  <span class="entry-tab">04</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Logical &amp; Assignment Operators</h3>
+      <p>An activity on these two new operators</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">15 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">7</span>
+      <span class="score-den">/ 15</span>
+    </div>
+  </div>
+  <p class="score-pct">47%</p>
+</div>
+<p class="entry-note">An activity that helpled me understand how thsee two worked, even if it made me kind of butthurt.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-05">
+  <span class="entry-tab">05</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Increment &amp; Decrement Operators</h3>
+      <p>An activity on these two new types of operators.</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">20 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">20</span>
+      <span class="score-den">/ 20</span>
+    </div>
+  </div>
+  <p class="score-pct">100%</p>
+</div>
+<p class="entry-note">An activity helping me understand how these two new operators worked when it came to using them in the code itself.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-06">
+  <span class="entry-tab">06</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Quiz 01</h3>
+      <p>A quiz on the last topics aforementioned</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">50 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">39</span>
+      <span class="score-den">/ 50</span>
+    </div>
+  </div>
+  <p class="score-pct">78%</p>
+</div>
+<p class="entry-note">A quiz that let me learn thoroughly my mistakes on the topics.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-07">
+  <span class="entry-tab">07</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Loops</h3>
+      <p>An activity on how loops work</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">25 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">23</span>
+      <span class="score-den">/ 25</span>
+    </div>
+  </div>
+  <p class="score-pct">92%</p>
+</div>
+<p class="entry-note">An activity on how loops worked, allowing me to learn how they worked in the code itself.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-08">
+  <span class="entry-tab">08</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Break and Continue</h3>
+      <p>An activity on break and continue</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">10 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">6</span>
+      <span class="score-den">/ 10</span>
+    </div>
+  </div>
+  <p class="score-pct">60%</p>
+</div>
+<p class="entry-note">An activity on how break and continue worked, their relationship with loop, and how they can be incorporated into the code of c++.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-09">
+  <span class="entry-tab">09</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Arrays</h3>
+      <p>Array mo powh, an activity on arrays</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">14 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">10</span>
+      <span class="score-den">/ 14</span>
+    </div>
+  </div>
+  <p class="score-pct">71%</p>
+</div>
+<p class="entry-note">An activity on arrays, how to call them, how to code them, and how to use them in daily life whenever you want to apply c++ irl.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-10">
+  <span class="entry-tab">10</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Void Function</h3>
+      <p>An activity on void functions</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">25 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">23</span>
+      <span class="score-den">/ 25</span>
+    </div>
+  </div>
+  <p class="score-pct">92%</p>
+</div>
+<p class="entry-note">Allowed me to learn how void functions worked, how they differed from arrays, and how they are incorporated into the code so i don&#39;t have to manually code the whole thing myself by just writing down that singular line of code in order to use the call and then it will show up when i press runz very helpful for other codes to prevent too much reusing</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-11">
+  <span class="entry-tab">11</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Mathtools Assignment</h3>
+      <p>An assignment on mathtools</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">17 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">17</span>
+      <span class="score-den">/ 17</span>
+    </div>
+  </div>
+  <p class="score-pct">100%</p>
+</div>
+<p class="entry-note">An assignment that i&#39;ll admit i did use a tiny fraction of AI&#39;s help in teaching me in.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-12">
+  <span class="entry-tab">12</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Data Structures Assignment</h3>
+      <p>Assignment on Data Structures</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">32</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">6</span>
+      <span class="score-den">/ 32</span>
+    </div>
+  </div>
+  <p class="score-pct">19%</p>
+</div>
+<p class="entry-note">Yeah no im gonna be honest this one hurt more than the other one personally
+
+but hey atleast i learned right</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-13">
+  <span class="entry-tab">13</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Data Structures: Do You Know?</h3>
+      <p>Activity on Data Structures, very short</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">8 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">8</span>
+      <span class="score-den">/ 8</span>
+    </div>
+  </div>
+  <p class="score-pct">100%</p>
+</div>
+<p class="entry-note">A short activity on data structures like vectors, structs, queues and stacks</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry" id="entry-14">
+  <span class="entry-tab">14</span>
+  <div class="entry-top">
+    <div class="entry-title">
+      <h3>Data Structures: Create Your Own Code</h3>
+      <p>Coding with data structures</p>
+    </div>
+
+  </div>
+  <div class="entry-chips">
+          <span class="chip">Grade 9 Lonsdaleite</span>
+          <span class="chip">17 points</span>
+  </div>
+  <div class="entry-grid entry-grid--single">
+    <div>
+<div class="score-block">
+  <div class="score-visual">
+    <span class="score-mark score-mark--alt" aria-hidden="true"></span>
+    <div class="score-row">
+      <span class="score-num">17</span>
+      <span class="score-den">/ 17</span>
+    </div>
+  </div>
+  <p class="score-pct">100%</p>
+</div>
+<p class="entry-note">An activity on creating your own code whilst still using the same four new data structures.</p>
+    </div>
+
+  </div>
+</article>
+
+      <article class="entry entry--empty" id="entry-15">
+  <span class="entry-tab">15</span>
+  <svg class="empty-bubbles" viewBox="0 0 100 18" aria-hidden="true">
+    <circle cx="9" cy="9" r="7"/><circle cx="32" cy="9" r="7"/><circle cx="55" cy="9" r="7"/>
+  </svg>
+  <h3>Not logged yet</h3>
+  <p>The next quiz, build, or project goes here once it&#39;s done.</p>
+</article>
+    </div>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <p>Creative Technology · Term 2 log kept by Gallema, Athan Zyd Elixir C., Grade 9 Lonsdaleite.</p>
+    <span class="stamp">14 entries logged so far</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImg" alt="" />
+  </div>
+</div>
+
+<script>
+
+
+(function(){
+  var scanBtns = document.querySelectorAll('.scan-btn');
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var closeBtn = document.getElementById('lightboxClose');
+  var lastTrigger = null;
+
+  function openLightbox(triggerBtn){
+    var thumb = triggerBtn.querySelector('img');
+    lightboxImg.src = thumb.src;
+    lightboxImg.alt = thumb.alt;
+    lastTrigger = triggerBtn;
+    lightbox.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeLightbox(){
+    lightbox.hidden = true;
+    document.documentElement.style.overflow = '';
+    lightboxImg.src = '';
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  scanBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ openLightbox(btn); });
+  });
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape'){ closeLightbox(); return; }
+    // The close button is the only focusable element in this dialog,
+    // so Tab/Shift+Tab should never hand focus back to the page behind it.
+    if (e.key === 'Tab'){ e.preventDefault(); closeBtn.focus(); }
+  });
+})();
+
+(function(){
+  var topbar = document.querySelector('.topbar');
+  if (!topbar) return;
+  function onScroll(){
+    topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+(function(){
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.entry-index a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.entry[id]'));
+  if (!navLinks.length || !sections.length || !('IntersectionObserver' in window)) return;
+
+  function setActive(id){
+    navLinks.forEach(function(link){
+      var match = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', match);
+      if (match){ link.setAttribute('aria-current', 'true'); }
+      else{ link.removeAttribute('aria-current'); }
+    });
+  }
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) setActive(entry.target.id);
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(function(section){ observer.observe(section); });
+})();
+
+
+</script>
+
+</body>
+</html>
